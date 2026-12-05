@@ -1088,10 +1088,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const xenonAvatar = document.getElementById('xenon-avatar');
     if (xenonAvatar) {
         xenonAvatar.addEventListener('click', () => {
-            if (!window.isBigBangTriggered) {
-                triggerBigBang();
+            if (typeof window.toggleXenonChat === 'function') {
+                window.toggleXenonChat();
             } else {
-                openModal('info');
+                const chatPanel = document.getElementById('xenon-chat-window');
+                if (chatPanel) chatPanel.classList.toggle('xenon-chat-hidden');
             }
         });
     }
