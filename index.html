@@ -157,7 +157,7 @@
         <!-- XENON: LA GUIDA ALIENA FLUTTUANTE (Spostato DENTRO il Main per gestione del flusso orizzontale) -->
         <div id="xenon-container" class="xenon-float">
             <!-- Fumetto di Dialogo -->
-            <div id="xenon-speech" class="xenon-bubble">
+            <div id="xenon-speech" class="xenon-bubble" title="Clicca per aprire la chat con Xenon">
                 <p id="xenon-text">Saluti umano! Sono Xenon, la tua interfaccia guida. Clicca sul Pianeta Orbis e scopri i nostri artefatti tecnologici.</p>
             </div>
             
@@ -201,6 +201,37 @@
         </div>
 
     </main>
+
+    <!-- FINESTRA CHAT INTERATTIVA XENON -->
+    <aside id="xenon-chat-window" class="xenon-chat-panel xenon-chat-hidden" aria-label="Chat con Xenon">
+        <div class="xenon-chat-header">
+            <div class="xenon-chat-title">
+                <span class="xenon-status-dot"></span>
+                <div>
+                    <h4>XENON // AI GUIDE</h4>
+                    <span>The Orbis Project · Zero-Knowledge</span>
+                </div>
+            </div>
+            <div class="xenon-chat-actions">
+                <button id="xenon-chat-clear" type="button" class="xenon-icon-btn" title="Nuova conversazione">↺</button>
+                <button id="xenon-chat-close" type="button" class="xenon-icon-btn" title="Chiudi chat">✕</button>
+            </div>
+        </div>
+
+        <div id="xenon-chat-messages" class="xenon-chat-body" role="log" aria-live="polite"></div>
+
+        <form id="xenon-chat-form" class="xenon-chat-footer" autocomplete="off">
+            <input
+                type="text"
+                id="xenon-chat-input"
+                class="xenon-chat-input"
+                placeholder="Chiedi a Xenon..."
+                maxlength="600"
+                required
+            />
+            <button type="submit" id="xenon-chat-send" class="xenon-chat-send" title="Invia">➤</button>
+        </form>
+    </aside>
 
     <!-- FOOTER STRUTTURATO -->
     <footer class="bottom-footer">
@@ -247,5 +278,6 @@
     <script src="js/audio.js" defer></script>
     <script src="js/canvas.js" defer></script>
     <script src="js/modals.js" defer></script>
+    <script src="xenon-chat.js" defer></script>
 </body>
 </html>
