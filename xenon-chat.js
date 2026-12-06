@@ -1,14 +1,13 @@
 /* ==========================================================================
    XENON CHAT MODULE - THE ORBIS PROJECT
-   Zero-Knowledge Session Memory (sessionStorage) + FastAPI/Ollama Bridge
+   Zero-Knowledge Session Memory (sessionStorage) + Cloudflare/RunPod Bridge
    ========================================================================== */
 
-const XENON_API_URL = "http://localhost:8000/chat";
+const XENON_API_URL = "https://xenon-api.theorbisproject-social.workers.dev";
 const STORAGE_KEY = "orbis_xenon_session_history";
 const MAX_HISTORY = 6;
 
-const DEFAULT_WELCOME =
-    "Benvenuto su The Orbis Project, sono Xenon, la tua guida ufficiale. Noi sviluppiamo Siti Web Intelligenti in Vanilla JS gestibili in autonomia, dieci Agenti AI Verticali gratuiti, analisi OSINT B2B e sistemi software per l'Ufficio Sintetico. Preferisci scoprire come funziona la gestione autonoma dei nostri siti web oppure provare subito uno degli agenti gratuiti?";
+const DEFAULT_WELCOME = "Ciao umano, sono Xenon, come posso aiutarti?";
 
 function getChatHistory() {
     try {
@@ -130,7 +129,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const typingEl = document.createElement("div");
         typingEl.className = "xenon-typing";
-        typingEl.textContent = "Xenon sta elaborando...";
+        typingEl.textContent = "Xenon sta avviando il motore neurale...";
         messagesBox.appendChild(typingEl);
         messagesBox.scrollTop = messagesBox.scrollHeight;
 
@@ -141,16 +140,21 @@ document.addEventListener("DOMContentLoaded", () => {
                 body: JSON.stringify({ messages: history.slice(-MAX_HISTORY) })
             });
 
-            if (!response.ok) throw new Error("Risposta server non valida");
+            const data = await response.json().catch(() => ({}));
 
-            const data = await response.json();
+            if (!response.ok && !data.reply) {
+                throw new Error("Risposta server non valida");
+            }
+
             const reply = data.reply || "Non ho ricevuto una risposta valida. Puoi riprovare?";
 
             typingEl.remove();
             appendBubble("assistant", reply);
 
-            history.push({ role: "assistant", content: reply });
-            saveChatHistory(history);
+            if (response.ok) {
+                history.push({ role: "assistant", content: reply });
+                saveChatHistory(history);
+            }
         } catch (err) {
             console.error("Errore connessione Xenon:", err);
             typingEl.remove();
