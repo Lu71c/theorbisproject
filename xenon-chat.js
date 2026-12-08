@@ -239,7 +239,7 @@ document.addEventListener("DOMContentLoaded", () => {
         messagesBox.scrollTop = messagesBox.scrollHeight;
 
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 30000);
+        const timeoutId = setTimeout(() => controller.abort(), 75000);
 
         try {
             const response = await fetch(XENON_API_URL, {
