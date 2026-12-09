@@ -222,7 +222,7 @@ function showTemporaryOrbitReminder(messagesBox) {
         "transition: opacity 0.6s ease"
     ].join(";");
     note.textContent =
-        "🛸Agenda interstellare: Xenon resta sulla Terra per 2 minuti dopo ogni risposta; oltre quel tempo di attesa, riparte in orbita e dovrai richiamarlo.";
+        "🛸 Agenda interstellare: Xenon resta sulla Terra per 2 minuti dopo ogni risposta; oltre quel tempo di attesa, riparte in orbita e dovrai richiamarlo.";
 
     messagesBox.appendChild(note);
     messagesBox.scrollTop = messagesBox.scrollHeight;
@@ -461,12 +461,6 @@ function showSummonGate(messagesBox, chatInput, sendBtn, onXenonLanded) {
             "✨ <em>Intanto esplora pure gli altri servizi nella pagina: ti avviseremo appena tocca terra e la chat si sbloccherà da sola.</em>";
         statusBox.style.display = "block";
 
-        fetch(XENON_API_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ warmup: true })
-        }).catch(() => {});
-
         const startedAt = Date.now();
         stopLandingTimers();
 
@@ -485,6 +479,16 @@ function showSummonGate(messagesBox, chatInput, sendBtn, onXenonLanded) {
             }
         }, 1000);
 
+        // 1. Invia il segnale di risveglio e attende che Cloudflare lo inoltri a RunPod
+        await fetch(XENON_API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ warmup: true })
+        }).catch(() => {});
+
+        // 2. Attende 1,8s affinché RunPod apra la coda prima della prima verifica telemetria
+        await new Promise(resolve => setTimeout(resolve, 1800));
+
         async function checkGpuReady() {
             const elapsedSec = Math.floor((Date.now() - startedAt) / 1000);
             try {
@@ -501,13 +505,10 @@ function showSummonGate(messagesBox, chatInput, sendBtn, onXenonLanded) {
                         completeLanding();
                         return;
                     }
-                } else if (res.status === 400 && elapsedSec >= 115) {
-                    completeLanding();
-                    return;
                 }
             } catch {}
 
-            if (elapsedSec >= 145) {
+            if (elapsedSec >= 180) {
                 completeLanding();
             }
         }
@@ -600,6 +601,9 @@ document.addEventListener("DOMContentLoaded", () => {
             renderLiveOrbitCountdown(messagesBox, chatInput, sendBtn, () => {
                 showSummonGate(messagesBox, chatInput, sendBtn, null);
             });
+        } else {
+            chatInput.disabled = true;
+            sendBtn.disabled = true;
         }
     }
 
