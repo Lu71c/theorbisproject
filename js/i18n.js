@@ -939,15 +939,6 @@ function syncModalDynamicControls() {
     const helpBtn = document.querySelector('.xenon-help-icon');
     if (helpBtn) {
         helpBtn.title = t.modal_help_title;
-        if (!helpBtn.dataset.i18nBound) {
-            helpBtn.dataset.i18nBound = "1";
-            helpBtn.addEventListener('click', (e) => {
-                if (window.currentLang === 'en') {
-                    e.stopImmediatePropagation();
-                    alert(uiTranslations.en.modal_help_alert);
-                }
-            }, true);
-        }
     }
 }
 
