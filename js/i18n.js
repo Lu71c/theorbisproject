@@ -958,7 +958,7 @@ function syncXenonChatUI() {
                 chatPanel.setAttribute('aria-label', t.chat_aria);
             }
 
-            const headerSub = chatPanel.querySelector('.xenon-chat-title span');
+            const headerSub = chatPanel.querySelector('.xenon-chat-title > div > span');
             setTextIfChanged(headerSub, t.chat_subtitle);
 
             const clearBtn = document.getElementById('xenon-chat-clear');
