@@ -733,6 +733,22 @@ html, body {
         padding: 0 1.5rem !important;
     }
 
+    .center-links {
+        flex: 1 1 auto !important;
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: space-evenly !important;
+        gap: clamp(6px, 1vw, 14px) !important;
+        margin: 0 clamp(8px, 1.5vw, 20px) !important;
+    }
+
+    .center-links a {
+        white-space: nowrap !important;
+        font-size: clamp(11px, 1.48vw, 14px) !important;
+        letter-spacing: 0.5px !important;
+    }
+
     .hero-hud {
         margin-top: 68px !important;
         height: calc(100dvh - 110px) !important;
@@ -1800,7 +1816,7 @@ html, body {
         padding: 1.2rem !important;
         position: relative !important;
         border-radius: 14px !important;
-    }
+        }
 
     #modal-dynamic-body > div:first-child {
         flex-direction: column !important;
