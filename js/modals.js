@@ -1,8 +1,47 @@
 /* ==========================================================================
    THE ORBIS PROJECT - MODAL ENGINE & PLANET BIG BANG ROUTER
    Fast, zero refresh, deeplinking support (#osint, #agenti-ai, etc.)
-   Tablet & Mobile Responsive Engineered
+   Tablet & Mobile Responsive Engineered + Zero-Token Xenon Contextual Guide
    ========================================================================== */
+
+const xenonQuickGuides = {
+    it: {
+        badge: "🛸 XENON // GUIDA RAPIDA ALLA SEZIONE",
+        close_label: "Chiudi guida",
+        tip: "💡 Per domande libere su misura, chiudi la scheda e clicca sul mio UFO nella schermata principale per avviare la chat AI live.",
+        sections: {
+            'agenti-ai': "Qui trovi 10 Agenti AI specializzati e gratuiti costruiti su Google Gemini con regole anti-allucinazione. Assicurati di aver effettuato l'accesso al tuo account Google nel browser, clicca su «INSTALLA GEMMA» sulla scheda che ti interessa e potrai usarla subito gratuitamente.",
+            'osint': "Questa scheda illustra le nostre pipeline Python di Open Source Intelligence B2B: estraiamo e puliamo solo dati pubblici di aziende e persone giuridiche (mai dati privati di cittadini) per generare contatti commerciali qualificati, monitorare i prezzi dei concorrenti e studiare il mercato in piena conformità GDPR.",
+            'suite-aziendale': "Qui presentiamo l'Ufficio Sintetico Multi-Agente (attualmente in Beta, lancio Pilot B2B a Gennaio 2027). Non è domotica elettrica per edifici, ma un'architettura software che unisce calcolo deterministico Python e agenti AI dialettici per azzerare l'80% del data entry e gestire turnazioni, sedi e personale senza errori.",
+            'telegram-bridge': "Qui scopri i nostri Siti Web Intelligenti in puro codice Vanilla JS (<150ms), con codice 100% di tua proprietà su GitHub e zero costi di hosting a vita. Premi il pulsante verde «DEMO» qui in alto per scorrere subito ai 5 modelli live funzionanti e provarli dal vivo.",
+            'compliance': "Il Compliance Center riassume come proteggiamo utenti e aziende: architettura Privacy by Design (Art. 25 GDPR) senza cookie di profilazione, supervisione umana garantita sull'IA (Art. 14 EU AI Act), raccolta dati OSINT limitata alle sole persone giuridiche e piena proprietà del codice.",
+            'chi-siamo': "Qui conosci il fondatore Simone Clemente e la filosofia di Ingegneria Umanistica di The Orbis Project: oltre 15 anni di esperienza operativa reale uniti allo sviluppo software per eliminare colli di bottiglia e lavoro ripetitivo, mettendo l'etica e la persona al centro della tecnologia.",
+            'info': "Questa è la visione generale di The Orbis Project: portare alle PMI, ai negozi locali e ai professionisti indipendenti la stessa potenza tecnologica dei grandi laboratori AI, senza abbonamenti trappola, senza tracciamenti invasivi e con codice pulito e trasparente.",
+            'lavora-con-noi': "Questa è la nostra Open Call per chi vuole mettere alla prova l'ecosistema Orbis: cerchiamo Ethical Hacker (previo accordo scritto sulle regole d'ingaggio), AI Stress Tester contro il prompt injection e Beta Tester reali. Usa il pulsante in fondo alla scheda per proporti.",
+            'contatti': "Da questa pagina contatti direttamente il team senza intermediari né tracciamenti: scegli il reparto dal menu a tendina (Info generali, Business B2B o Direzione), lascia un recapito solo se desideri ricevere risposta entro 24 ore e invia il messaggio in modalità Zero-Knowledge.",
+            'sostienici': " I nostri strumenti gratuiti non mostrano pubblicità e non rivendono dati. Se gli Agenti AI o le nostre risorse ti hanno fatto risparmiare tempo e denaro, da qui puoi sostenere la ricerca indipendente e i server tramite PayPal, Carta (Stripe) o Crypto Wallet anonimo.",
+            'privacy': "Questa informativa spiega in modo chiaro perché non vedi banner cookie invasivi: non usiamo cookie di profilazione né tracciatori pubblicitari e non salviamo IP personali. Eventuali recapiti inseriti volontariamente nel form contatti servono esclusivamente a risponderti."
+        }
+    },
+    en: {
+        badge: "🛸 XENON // SECTION QUICK GUIDE",
+        close_label: "Close guide",
+        tip: "💡 For custom open questions, close this window and click my UFO on the main screen to launch the live AI chat.",
+        sections: {
+            'agenti-ai': "Here you'll find 10 free, specialized AI Agents built on Google Gemini with strict anti-hallucination rules. Make sure you're signed into your Google account in this browser, click «INSTALL GEM» on any card, and start using it right away at zero cost.",
+            'osint': "This section explains our B2B Open Source Intelligence Python pipelines: we extract and clean strictly public business entity data (never private citizen PII) to generate qualified B2B leads, track competitor pricing, and map market sentiment in full GDPR compliance.",
+            'suite-aziendale': "This showcases our Synthetic Multi-Agent Office (currently in Beta, B2B Pilot launching January 2027). It is an enterprise software architecture combining deterministic Python math with dialectical AI agents to eliminate up to 80% of manual data entry, shift scheduling, and operational friction.",
+            'telegram-bridge': "Discover our ultra-fast Vanilla JS Intelligent Websites (<150ms) with 100% GitHub code ownership and zero lifetime hosting fees. Click the green «DEMO» button in the top bar to jump straight down to our 5 live interactive prototypes.",
+            'compliance': "The Compliance Center outlines our legal and ethical safeguards: Privacy by Design (Art. 25 GDPR) with zero profiling cookies, mandatory Human-in-the-Loop AI oversight (Art. 14 EU AI Act), B2B-only public OSINT filtering, and full client code ownership.",
+            'chi-siamo': "Meet founder Simone Clemente and the Humanistic Engineering philosophy behind The Orbis Project: 15+ years of frontline operational experience merged with software engineering to remove real-world bottlenecks and free people from repetitive work.",
+            'info': "This is The Orbis Project's core mission: bringing enterprise-grade AI and web efficiency to SMEs, local shops, and independent professionals—with zero vendor lock-in, zero data harvesting, and pure, transparent code.",
+            'lavora-con-noi': "Our Open Call for sharp minds ready to stress-test the Orbis ecosystem: we welcome Ethical Hackers (under prior written rules of engagement), AI Red-Teamers testing prompt injection, and field Beta Testers. Use the button at the bottom to apply.",
+            'contatti': "Reach our team directly with zero middlemen or tracking: select the target department from the dropdown (General Info, B2B Business, or Executive), optionally leave a reply contact for a guaranteed 24h response, and send your message.",
+            'sostienici': "Our free tools carry zero ads and never monetize your data. If our AI Agents or architectures saved you time or money, you can support independent research and server costs here via PayPal, Card (Stripe), or anonymous Crypto Wallet.",
+            'privacy': "This notice explains why you don't see intrusive cookie banners here: we use zero third-party profiling cookies or ad trackers and store no personal IPs. Any contact detail voluntarily submitted in the form is used solely to reply to you."
+        }
+    }
+};
 
 const modalData = {
     'agenti-ai': {
@@ -906,6 +945,61 @@ function handleContactSubmit(event) {
     document.getElementById('cyber-contact-form').reset();
 }
 
+function toggleXenonModalGuide(key, helpBtn) {
+    const guideBox = document.getElementById('xenon-quick-guide-box');
+    if (!guideBox) return;
+
+    const isOpening = guideBox.style.display === 'none' || !guideBox.style.display;
+    if (!isOpening) {
+        guideBox.style.display = 'none';
+        if (helpBtn) {
+            helpBtn.dataset.guideOpen = '0';
+            helpBtn.style.background = 'rgba(0, 243, 255, 0.08)';
+            helpBtn.style.borderColor = 'rgba(0, 243, 255, 0.25)';
+            helpBtn.style.boxShadow = 'none';
+        }
+        return;
+    }
+
+    const lang = window.currentLang === 'en' ? 'en' : 'it';
+    const pack = xenonQuickGuides[lang] || xenonQuickGuides.it;
+    const guideText = pack.sections[key] || pack.sections['info'];
+
+    guideBox.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+                <span style="width:8px; height:8px; border-radius:50%; background:#00ff9d; box-shadow:0 0 8px #00ff9d; display:inline-block;"></span>
+                <strong style="color:#00ff9d; font-size:0.78rem; letter-spacing:0.8px;">${pack.badge}</strong>
+            </div>
+            <button type="button" id="xenon-guide-close-btn" title="${pack.close_label}" style="background:rgba(255,255,255,0.05); border:1px solid rgba(0,243,255,0.25); color:#cbd5e1; width:24px; height:24px; border-radius:6px; cursor:pointer; font-size:0.78rem; display:inline-flex; align-items:center; justify-content:center; transition:all 0.2s ease;">✕</button>
+        </div>
+        <p style="font-size:0.86rem; color:#e2e8f0; line-height:1.58; margin:0 0 8px 0;">${guideText}</p>
+        <div style="font-size:0.75rem; color:#94a3b8; border-top:1px solid rgba(0,243,255,0.15); padding-top:7px;">${pack.tip}</div>
+    `;
+
+    guideBox.style.display = 'block';
+
+    if (helpBtn) {
+        helpBtn.dataset.guideOpen = '1';
+        helpBtn.style.background = 'rgba(0, 255, 157, 0.18)';
+        helpBtn.style.borderColor = '#00ff9d';
+        helpBtn.style.boxShadow = '0 0 14px rgba(0, 255, 157, 0.35)';
+    }
+
+    const closeGuideBtn = document.getElementById('xenon-guide-close-btn');
+    if (closeGuideBtn) {
+        closeGuideBtn.addEventListener('click', () => {
+            guideBox.style.display = 'none';
+            if (helpBtn) {
+                helpBtn.dataset.guideOpen = '0';
+                helpBtn.style.background = 'rgba(0, 243, 255, 0.08)';
+                helpBtn.style.borderColor = 'rgba(0, 243, 255, 0.25)';
+                helpBtn.style.boxShadow = 'none';
+            }
+        });
+    }
+}
+
 function openModal(key) {
     const data = modalData[key];
     if (!data) return;
@@ -969,6 +1063,8 @@ function openModal(key) {
             </div>
         </div>
         
+        <div id="xenon-quick-guide-box" style="display:none; margin-bottom:1.4rem; padding:1rem 1.2rem; background:rgba(2, 6, 16, 0.92); border:1px solid rgba(0, 255, 157, 0.45); border-left:4px solid #00ff9d; border-radius:10px; box-shadow:0 10px 28px rgba(0, 0, 0, 0.6), 0 0 18px rgba(0, 255, 157, 0.12); animation:xenonGuideFadeIn 0.22s ease-out;"></div>
+
         <hr style="border:0; border-top:1px solid rgba(0,243,255,0.2); margin-bottom:1.5rem;">
         
         ${data.content}
@@ -977,6 +1073,11 @@ function openModal(key) {
             .btn-text-desktop { display: inline; }
             .btn-text-mobile { display: none; }
             
+            @keyframes xenonGuideFadeIn {
+                from { opacity: 0; transform: translateY(-6px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+
             .cyber-btn-demo-dynamic:hover {
                 background: rgba(0, 255, 157, 0.25) !important;
                 box-shadow: 0 0 15px rgba(0, 255, 157, 0.45) !important;
@@ -1044,15 +1145,16 @@ function openModal(key) {
     const helpBtn = document.querySelector('.xenon-help-icon');
     if (helpBtn) {
         helpBtn.addEventListener('mouseover', () => {
-            helpBtn.style.background = 'rgba(0, 255, 157, 0.15)';
+            helpBtn.style.background = 'rgba(0, 255, 157, 0.18)';
             helpBtn.style.borderColor = '#00ff9d';
         });
         helpBtn.addEventListener('mouseout', () => {
+            if (helpBtn.dataset.guideOpen === '1') return;
             helpBtn.style.background = 'rgba(0, 243, 255, 0.08)';
             helpBtn.style.borderColor = 'rgba(0, 243, 255, 0.25)';
         });
         helpBtn.addEventListener('click', () => {
-            alert('Xenon: Modalità Guida - Puoi usare il form sottostante per inviare una richiesta diretta.');
+            toggleXenonModalGuide(key, helpBtn);
         });
     }
 }
