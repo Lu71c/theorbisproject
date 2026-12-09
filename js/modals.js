@@ -19,7 +19,7 @@ const xenonQuickGuides = {
             'info': "Questa è la visione generale di The Orbis Project: portare alle PMI, ai negozi locali e ai professionisti indipendenti la stessa potenza tecnologica dei grandi laboratori AI, senza abbonamenti trappola, senza tracciamenti invasivi e con codice pulito e trasparente.",
             'lavora-con-noi': "Questa è la nostra Open Call per chi vuole mettere alla prova l'ecosistema Orbis: cerchiamo Ethical Hacker (previo accordo scritto sulle regole d'ingaggio), AI Stress Tester contro il prompt injection e Beta Tester reali. Usa il pulsante in fondo alla scheda per proporti.",
             'contatti': "Da questa pagina contatti direttamente il team senza intermediari né tracciamenti: scegli il reparto dal menu a tendina (Info generali, Business B2B o Direzione), lascia un recapito solo se desideri ricevere risposta entro 24 ore e invia il messaggio in modalità Zero-Knowledge.",
-            'sostienici': " I nostri strumenti gratuiti non mostrano pubblicità e non rivendono dati. Se gli Agenti AI o le nostre risorse ti hanno fatto risparmiare tempo e denaro, da qui puoi sostenere la ricerca indipendente e i server tramite PayPal, Carta (Stripe) o Crypto Wallet anonimo.",
+            'sostienici': "I nostri strumenti gratuiti non mostrano pubblicità e non rivendono dati. Se gli Agenti AI o le nostre risorse ti hanno fatto risparmiare tempo e denaro, da qui puoi sostenere la ricerca indipendente e i server tramite PayPal, Carta (Stripe) o Crypto Wallet anonimo.",
             'privacy': "Questa informativa spiega in modo chiaro perché non vedi banner cookie invasivi: non usiamo cookie di profilazione né tracciatori pubblicitari e non salviamo IP personali. Eventuali recapiti inseriti volontariamente nel form contatti servono esclusivamente a risponderti."
         }
     },
@@ -1004,10 +1004,6 @@ function openModal(key) {
     const data = modalData[key];
     if (!data) return;
 
-    if (!window.isBigBangTriggered) {
-        triggerBigBang();
-    }
-
     const overlay = document.getElementById('modal-overlay');
     const contentBox = document.getElementById('modal-content-box');
     const dynamicBody = document.getElementById('modal-dynamic-body');
@@ -1119,13 +1115,13 @@ function openModal(key) {
 
     const dynamicCloseBtn = document.querySelector('.cyber-btn-close-dynamic');
     if (dynamicCloseBtn) {
-        dynamicCloseBtn.addEventListener('click', closeModal);
+        dynamicCloseBtn.addEventListener('click', () => window.closeModal());
     }
 
     const dynamicWriteBtn = document.querySelector('.cyber-btn-write-dynamic');
     if (dynamicWriteBtn) {
         dynamicWriteBtn.addEventListener('click', () => {
-            openModal('contatti');
+            window.openModal('contatti');
             
             setTimeout(() => {
                 const deptSelect = document.getElementById('contact-dept');
@@ -1173,9 +1169,9 @@ function closeModal() {
 function handleHashChange() {
     const hash = window.location.hash.replace('#', '');
     if (hash && modalData[hash]) {
-        openModal(hash);
+        window.openModal(hash);
     } else {
-        closeModal();
+        window.closeModal();
     }
 }
 
@@ -1202,12 +1198,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const overlay = document.getElementById('modal-overlay');
     if (overlay) {
         overlay.addEventListener('click', (e) => {
-            if (e.target === overlay) closeModal();
+            if (e.target === overlay) window.closeModal();
         });
     }
 
     window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeModal();
+        if (e.key === 'Escape') window.closeModal();
     });
 
     window.addEventListener('hashchange', handleHashChange);
